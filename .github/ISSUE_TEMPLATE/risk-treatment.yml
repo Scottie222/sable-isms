@@ -1,0 +1,35 @@
+name: Risk treatment action
+description: Track an action that treats a risk in the risk register
+labels: ["risk-treatment"]
+body:
+  - type: input
+    id: risk_id
+    attributes:
+      label: Risk ID
+      placeholder: R-001
+    validations:
+      required: true
+  - type: dropdown
+    id: treatment
+    attributes:
+      label: Treatment option
+      options: [Mitigate, Transfer, Avoid, Accept]
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: Action
+      description: What will be done, by whom and by when
+    validations:
+      required: true
+  - type: input
+    id: controls
+    attributes:
+      label: Annex A controls affected
+      placeholder: 8.8, 8.28
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Closure evidence
+      description: Link to the evidence once the action is complete

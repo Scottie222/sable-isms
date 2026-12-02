@@ -1,0 +1,23 @@
+name: Nonconformity and corrective action
+description: Track root cause analysis and corrective action (clause 10.2)
+labels: ["nonconformity"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Nonconformity
+    validations:
+      required: true
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Root cause
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction and corrective action
+  - type: textarea
+    id: effectiveness
+    attributes:
+      label: Effectiveness review
+      description: How and when you will confirm the action worked

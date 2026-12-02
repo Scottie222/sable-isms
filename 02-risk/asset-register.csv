@@ -1,0 +1,7 @@
+Asset ID,Asset name,Type,Description,Owner,Classification,Location,Criticality (1-5),Notes
+A-001,Core banking platform (fictional),Application,Ledger and account servicing,Head of Technology,Confidential,Cloud (SA region),5,SAMPLE ROW
+A-002,Mobile banking app,Application,Customer facing iOS and Android app,Head of Engineering,Confidential,Cloud (SA region),5,SAMPLE ROW
+A-003,Customer data store,Information,Customer PII and transaction history,Data Protection Officer,Restricted,Cloud (SA region),5,SAMPLE ROW
+A-004,GitHub organisation,Platform,"Source code, CI/CD workflows, ISMS documents",Head of Engineering,Confidential,SaaS,4,SAMPLE ROW
+A-005,CI/CD pipeline and dependencies,Platform,"Build, test and deploy automation",Head of Engineering,Confidential,SaaS,4,SAMPLE ROW
+A-006,Staff laptops,Hardware,Managed endpoints for 120 staff,IT Manager,Internal,Office and remote,3,SAMPLE ROW

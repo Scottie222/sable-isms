@@ -1,0 +1,4 @@
+Risk ID,Title,Asset ID,Threat,Vulnerability,Likelihood (1-5),Impact (1-5),Inherent score,Treatment,Annex A controls,Owner,Target date,Residual likelihood,Residual impact,Residual score,Status,Issue link
+R-001,"Developer credentials compromised, exposing source code or secrets",A-004,Credential theft and phishing,"Weak MFA coverage, long-lived tokens",3,5,15,Mitigate,5.17; 8.2; 8.4; 8.5,Head of Engineering,2027-03-31,2,5,10,SAMPLE,
+R-002,Vulnerable third-party dependency exploited in production,A-005,Exploitation of known vulnerabilities,"Unpatched libraries, limited scanning",4,4,16,Mitigate,5.21; 8.8; 8.28; 8.29,Head of Engineering,2027-02-28,2,4,8,SAMPLE,
+R-003,Customer PII disclosed through misconfigured cloud storage,A-003,Accidental exposure,Weak configuration baselines,2,5,10,Mitigate,5.23; 5.34; 8.3; 8.9,Data Protection Officer,2027-04-30,1,5,5,SAMPLE,

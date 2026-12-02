@@ -1,0 +1,31 @@
+name: Internal audit finding
+description: Record a finding from an internal audit
+labels: ["audit-finding"]
+body:
+  - type: input
+    id: audit_ref
+    attributes:
+      label: Audit reference
+      placeholder: IA-2027-01
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      options: [Major nonconformity, Minor nonconformity, Observation, Opportunity for improvement]
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement or control
+      placeholder: ISO 27001 clause 9.2 or Annex A 8.15
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding and evidence observed
+    validations:
+      required: true

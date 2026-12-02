@@ -1,0 +1,15 @@
+# Handles set to the repository owner. Add other accounts or teams as the fictional roles grow.
+# Each role is played by a fictional persona in this demonstration project.
+# CISO approves everything by default.
+*                          @Scottie222
+
+# Policies and procedures: CISO plus the relevant functional owner
+/04-policies/              @Scottie222
+/05-procedures/            @Scottie222
+
+# Privacy related documents: add the fictional DPO account here
+/10-regulatory/            @Scottie222
+
+# GitHub baseline and workflows: add the fictional Head of Engineering here
+/09-github-controls/       @Scottie222
+/.github/                  @Scottie222
