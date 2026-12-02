@@ -9,12 +9,11 @@ next_review: 2027-12-01
 classification: Public (demonstration only)
 ---
 
-
 # ISMS scope statement
 
 ## Organisation
 
-Sable Digital Bank (Pty) Ltd is a fictional South African digital bank. Rename it to suit your story.
+Sable Digital Bank (Pty) Ltd is a fictional South African digital bank, created for this demonstration project. It serves retail and small business customers through a mobile app and offers transaction accounts, savings and card payments. It has about 120 staff, with an office in Johannesburg and many people working remotely.
 
 ## Scope
 
@@ -28,13 +27,17 @@ The ISMS covers the design, development, operation and support of the bank's dig
 
 ## Out of scope (with justification)
 
-List exclusions, for example a legacy subsidiary, and explain why they do not affect the ISMS.
+- Card scheme and payment network infrastructure, which is operated and secured by the schemes themselves. Sable Digital Bank manages this risk through supplier assurance and contract terms.
+- Customers' own phones, computers and home networks, which the bank does not control. The bank reduces this risk through app security controls and customer security guidance.
+- The marketing website content, which holds no customer data and is not connected to banking systems.
 
 ## Interfaces and dependencies
 
-Cloud providers, payment networks, regulators and key suppliers.
+- A cloud hosting provider, with production services running in a South African region
+- Card schemes and payment networks that process card transactions
+- Regulators, including the Prudential Authority and the Information Regulator
+- Key suppliers: an identity verification provider for onboarding customers, GitHub for source code and pipelines, and a messaging provider for customer notifications
 
 ## Applicable requirements
 
-ISO/IEC 27001:2022, POPIA, the Joint Standard on Cybersecurity and Cyber Resilience, PCI DSS and contractual
-obligations to partner banks.
+ISO/IEC 27001:2022, POPIA, the Joint Standard on Cybersecurity and Cyber Resilience, PCI DSS and contractual obligations to partner banks.
