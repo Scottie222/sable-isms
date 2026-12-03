@@ -1,7 +1,21 @@
 Asset ID,Asset name,Type,Description,Owner,Classification,Location,Criticality (1-5),Notes
-A-001,Core banking platform (fictional),Application,Ledger and account servicing,Head of Technology,Confidential,Cloud (SA region),5,SAMPLE ROW
-A-002,Mobile banking app,Application,Customer facing iOS and Android app,Head of Engineering,Confidential,Cloud (SA region),5,SAMPLE ROW
-A-003,Customer data store,Information,Customer PII and transaction history,Data Protection Officer,Restricted,Cloud (SA region),5,SAMPLE ROW
-A-004,GitHub organisation,Platform,"Source code, CI/CD workflows, ISMS documents",Head of Engineering,Confidential,SaaS,4,SAMPLE ROW
-A-005,CI/CD pipeline and dependencies,Platform,"Build, test and deploy automation",Head of Engineering,Confidential,SaaS,4,SAMPLE ROW
-A-006,Staff laptops,Hardware,Managed endpoints for 120 staff,IT Manager,Internal,Office and remote,3,SAMPLE ROW
+A-001,Core banking platform (fictional),Application,Ledger and account servicing,Head of Technology,Confidential,Cloud (SA region),5,
+A-002,Mobile banking app,Application,Customer facing iOS and Android app,Head of Engineering,Confidential,Cloud (SA region),5,
+A-003,Customer data store,Information,Customer PII and transaction history,Data Protection Officer,Restricted,Cloud (SA region),5,Linked to risk R-003
+A-004,GitHub organisation,Platform,"Source code, CI/CD workflows, ISMS documents",Head of Engineering,Confidential,SaaS,4,Linked to risk R-001
+A-005,CI/CD pipeline and dependencies,Platform,"Build, test and deploy automation",Head of Engineering,Confidential,SaaS,4,Linked to risk R-002
+A-006,Staff laptops,Hardware,Managed endpoints for 120 staff,IT Manager,Internal,Office and remote,3,
+A-007,Identity and access management service,Platform,"Single sign-on, MFA and privileged access management",IT Manager,Restricted,SaaS,5,Tier 1 supplier
+A-008,Payment processing gateway,Application,Card and EFT payment processing connected to card schemes,Head of Technology,Restricted,Cloud (SA region),5,Tier 1 supplier
+A-009,Customer onboarding and identity verification service,Application,"Customer sign-up, KYC checks and document verification",Head of Operations,Restricted,SaaS,4,Tier 1 supplier
+A-010,Cloud hosting environment,Platform,Production and test infrastructure in a South African region,Head of Technology,Confidential,Cloud (SA region),5,Tier 1 supplier
+A-011,Backup and recovery systems,Platform,Encrypted backups and recovery tooling for core services,IT Manager,Confidential,Cloud (SA region),4,
+A-012,Security monitoring and logging platform,Platform,Log collection and alerting for production and staff systems,CISO,Confidential,SaaS,4,
+A-013,Customer notification service,Application,"SMS, email and push messages to customers",Head of Engineering,Internal,SaaS,3,Tier 2 supplier
+A-014,Corporate email and collaboration,Platform,"Staff email, chat and document sharing",IT Manager,Confidential,SaaS,3,Tier 2 supplier
+A-015,Human resources records,Information,Employee contracts and personal records,Head of People,Confidential,SaaS,3,
+A-016,Financial and accounting records,Information,"General ledger, financial reporting and audit records",Chief Financial Officer,Confidential,SaaS,4,
+A-017,Encryption keys and secrets,Information,"API keys, certificates and encryption keys",Head of Engineering,Restricted,Cloud (SA region),5,
+A-018,ISMS records and audit evidence,Information,"Policies, risk register and audit evidence",CISO,Internal,GitHub,3,
+A-019,Customer support platform,Application,Case management and call recordings for customer queries,Head of Operations,Confidential,SaaS,3,Tier 2 supplier
+A-020,Office network and Wi-Fi,Infrastructure,Johannesburg office network and internet connection,IT Manager,Internal,Johannesburg office,2,
