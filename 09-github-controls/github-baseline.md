@@ -1,6 +1,6 @@
 ---
-title: GitHub organisation security baseline
-version: 0.1
+title: GitHub security baseline
+version: 0.2
 status: Draft
 owner: Head of Engineering
 approved_by:
@@ -9,55 +9,76 @@ next_review: 2027-12-01
 classification: Public (demonstration only)
 ---
 
+# GitHub security baseline
 
-# GitHub organisation security baseline
+## Purpose
 
-Each row is a control with an owner, a way to prove it and a review frequency. Export screenshots or API output
-to `06-records/` as evidence.
+This baseline sets the minimum security configuration for the GitHub environment used by Sable Digital Bank (fictional) to hold source code, pipelines and ISMS documents. Each setting is a control with an owner, a way to prove it and a review frequency. It supports Annex A controls 8.4 (access to source code), 8.32 (change management) and 8.25 to 8.29 (secure development).
 
-## Organisation settings
+## How this project applies it
+
+This demonstration repository sits under a personal GitHub account, not an organisation. Organisation-level settings, such as single sign-on and audit log streaming, therefore cannot be applied here. They are listed as the target for a real organisation. The repository-level controls are applied and tested, and their status is recorded below.
+
+## Organisation settings (target for a real organisation)
 
 | Setting | Required configuration | Annex A | Evidence | Review |
 |---|---|---|---|---|
-| Authentication | SSO with enforced MFA for all members | 5.17, 8.5 | Org security settings export | Quarterly |
-| Base permissions | Read or none; write through teams | 5.15, 5.18, 8.3 | Org member privileges screen | Quarterly |
+| Authentication | Single sign-on with enforced MFA for all members | 5.17, 8.5 | Organisation security settings export | Quarterly |
+| Base permissions | Read or none, with write access through teams | 5.15, 5.18, 8.3 | Member privileges screen | Quarterly |
 | Owners | Maximum of 3, named, with MFA | 8.2 | Owner list | Quarterly |
-| Repository creation | Private by default, creation restricted | 5.12, 8.4 | Org repository policy | Annually |
-| Third-party apps | OAuth app access restricted, approvals required | 5.19, 5.21 | App approval list | Quarterly |
-| Actions policy | Allow only approved actions, pin to SHA | 5.21, 8.25 | Actions settings | Quarterly |
-| Workflow token | Default read-only GITHUB_TOKEN | 8.2, 8.9 | Actions settings | Annually |
-| Audit log | Stream to a SIEM or storage, retain at least 12 months | 8.15, 8.16 | Streaming configuration | Annually |
-| Personal access tokens | Fine-grained only, approval and expiry required | 5.17, 8.5 | PAT policy | Quarterly |
-| Offboarding | Access removed on leaving, within 24 hours | 5.18, 6.5 | Offboarding records | Per event |
+| Repository creation | Private by default, creation restricted | 5.12, 8.4 | Repository policy | Annually |
+| Third-party apps | OAuth app access restricted, approval required | 5.19, 5.21 | App approval list | Quarterly |
+| Actions policy | Only approved actions, pinned to a commit | 5.21, 8.25 | Actions settings | Quarterly |
+| Workflow token | Default read-only token | 8.2, 8.9 | Actions settings | Annually |
+| Audit log | Streamed to a monitoring platform, kept at least 12 months | 8.15, 8.16 | Streaming configuration | Annually |
+| Personal access tokens | Fine-grained only, with approval and expiry | 5.17, 8.5 | Token policy | Quarterly |
+| Offboarding | Access removed within 24 hours of leaving | 5.18, 6.5 | Offboarding records | Per event |
 
-## Repository ruleset for protected branches
+## Repository controls and current status
 
-Apply to `main` and any release branches.
+| Control | Required configuration | Status | Evidence |
+|---|---|---|---|
+| Branch ruleset on main | Block deletion and force pushes, require pull requests, require status checks | Implemented | Ruleset named Protect main in repository settings |
+| Required status checks | Markdown lint and SoA coverage and review dates must pass before merging | Implemented | Ruleset settings and pull request history |
+| Direct commit to main | Blocked | Implemented and tested | Test screenshot saved in the records folder |
+| Required approvals | At least 1 in a real team | Set to 0 for a single maintainer | Decision D-003 |
+| Code owner review | Required in a real team | Not enabled for a single maintainer | Decision D-003 |
+| Signed commits | Required | Planned | Decision D-004 |
+| Linear history | Required | Planned | Decision D-004 |
+| Dependency updates | Weekly automated updates for workflow actions | Implemented | Dependabot configuration and its pull requests |
+| Secret scanning with push protection | Enabled | To be checked and recorded | Repository security settings |
+| Dependabot alerts and security updates | Enabled | To be checked and recorded | Repository security settings |
+| Code scanning | Enabled on application code | Not applicable until application code exists | None |
+| Vulnerability reporting | A security policy file and private reporting | Planned | None |
+| MFA on the maintainer account | Enabled | To be checked and recorded | Account security settings |
 
-- Require a pull request before merging
-- Require at least 1 approval (2 for production repositories)
-- Require review from code owners
-- Dismiss stale approvals on new commits
-- Require status checks to pass (`ISMS checks`)
+## Ruleset settings for the main branch
+
+Enabled now:
+
+- Restrict deletions
+- Block force pushes
+- Require a pull request before merging, with 0 approvals
+- Require status checks to pass: Markdown lint, SoA coverage and review dates
+
+To be enabled later:
+
 - Require signed commits
 - Require linear history
-- Block force pushes and deletions
-
-## Repository security features
-
-- Dependabot alerts and security updates
-- Secret scanning with push protection
-- Code scanning (CodeQL) on code repositories
-- Private vulnerability reporting enabled
-- A `SECURITY.md` describing how to report vulnerabilities
+- Require approval and code owner review, once there is a second maintainer
 
 ## Working alone
 
-A solo maintainer cannot approve their own pull request. For a portfolio, either add a second account you control
-as reviewer, or allow admin bypass and document it as a known limitation and compensating control in
-`docs/decisions-and-tradeoffs.md`. Be honest about this in the README. It shows maturity.
+A single maintainer cannot approve their own pull request. The approval count is therefore 0, and the compensating controls are the required status checks, the permanent pull request record and the release tags. This choice and its review trigger are recorded in decision D-003. It should be stated openly in the README, because honesty about limits is part of the evidence.
 
-## Evidence automation (optional extension)
+## Evidence to keep
 
-Write a small script using the GitHub REST API or the `gh` CLI that exports rulesets, member lists and security
-settings to `06-records/` on a schedule. Cite it as continuous control monitoring in your roadmap.
+Store evidence in the records folder, with a date in the file name:
+
+- A screenshot of the Protect main ruleset
+- A screenshot of the blocked direct commit
+- A screenshot of the security settings page once the checks above are complete
+
+## Review
+
+This baseline is reviewed every quarter and after any change to the GitHub plan or the way the team works.
