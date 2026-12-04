@@ -61,7 +61,7 @@ This policy applies to all systems, applications, cloud services and devices in 
 
 13. The use of storage, processing power and network capacity is monitored for the critical services. Alerts are raised before limits are reached, and capacity is planned ahead of growth.
 
-### Review
+### Regular review
 
 14. Logs and alerts are reviewed by the security team every week for patterns that single alerts may not show. A summary goes to the CISO every month.
 15. The logging and monitoring set-up is tested every year, by creating test events and checking that they are logged and that the alerts fire.
