@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6 (draft), 2026-12-05
+
+Week 6: governance and presentation.
+
+- Added the minutes of the first management review, with eight decisions including the approval of the policy set
+- Completed the quarterly board security report for Q4 2026, with decisions requested, a risk heatmap and the indicator table
+- Completed the security strategy and three-year roadmap, with indicative budgets and a business case for identity and privileged access
+- Rewrote the README with a one-page summary, the top five risks, three decisions, a reading order for reviewers and an honest list of the limits of the project
+
 ## v0.5 (draft), 2026-12-05
 
 Week 5: assurance.
