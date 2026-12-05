@@ -1,6 +1,6 @@
 ---
 title: GitHub security baseline
-version: 0.2
+version: 0.3
 status: Draft
 owner: Head of Engineering
 approved_by:
@@ -17,7 +17,7 @@ This baseline sets the minimum security configuration for the GitHub environment
 
 ## How this project applies it
 
-This demonstration repository sits under a personal GitHub account, not an organisation. Organisation-level settings, such as single sign-on and audit log streaming, therefore cannot be applied here. They are listed as the target for a real organisation. The repository-level controls are applied and tested, and their status is recorded below.
+This demonstration repository sits under a personal GitHub account, not an organisation. Organisation-level settings, such as single sign-on and audit log streaming, therefore cannot be applied here. They are listed as the target for a real organisation. The repository-level controls are applied, and their status and evidence are recorded below. Screenshots are kept in the records folder and listed in its evidence index.
 
 ## Organisation settings (target for a real organisation)
 
@@ -40,15 +40,19 @@ This demonstration repository sits under a personal GitHub account, not an organ
 |---|---|---|---|
 | Branch ruleset on main | Block deletion and force pushes, require pull requests, require status checks | Implemented | Ruleset named Protect main in repository settings |
 | Required status checks | Markdown lint and SoA coverage and review dates must pass before merging | Implemented | Ruleset settings and pull request history |
-| Direct commit to main | Blocked | Implemented and tested | Test screenshot saved in the records folder |
+| Direct commit to main | Blocked | Implemented and tested | 06-records/branch-protection-test.png |
 | Required approvals | At least 1 in a real team | Set to 0 for a single maintainer | Decision D-003 |
 | Code owner review | Required in a real team | Not enabled for a single maintainer | Decision D-003 |
 | Signed commits | Required | Planned | Decision D-004 |
 | Linear history | Required | Planned | Decision D-004 |
-| Dependency updates | Weekly automated updates for workflow actions | Implemented | Dependabot configuration and its pull requests |
-| Secret scanning with push protection | Enabled | To be checked and recorded | Repository security settings |
-| Dependabot alerts and security updates | Enabled | To be checked and recorded | Repository security settings |
-| Code scanning | Enabled on application code | Not applicable until application code exists | None |
+| Dependency graph | Enabled | Implemented | 06-records/github-security-features.png |
+| Dependabot alerts | Enabled | Implemented | 06-records/github-security-features.png |
+| Dependabot security updates | Enabled | Implemented | 06-records/github-security-features.png |
+| Dependabot version updates | Weekly automated updates for workflow actions | Implemented | Dependabot configuration and its pull requests |
+| Secret scanning | Enabled | Implemented | 06-records/github-secret-protection.png |
+| Push protection | Enabled | Implemented | 06-records/github-secret-protection.png |
+| Code scanning | CodeQL default setup | Implemented for workflow files. Application code will be added to the scan when it exists | 06-records/github-codeql-enabled.png |
+| Malware alerts | Enabled | To be checked and recorded | Repository security settings |
 | Vulnerability reporting | A security policy file and private reporting | Planned | None |
 | MFA on the maintainer account | Enabled | To be checked and recorded | Account security settings |
 
@@ -69,16 +73,19 @@ To be enabled later:
 
 ## Working alone
 
-A single maintainer cannot approve their own pull request. The approval count is therefore 0, and the compensating controls are the required status checks, the permanent pull request record and the release tags. This choice and its review trigger are recorded in decision D-003. It should be stated openly in the README, because honesty about limits is part of the evidence.
+A single maintainer cannot approve their own pull request. The approval count is therefore 0, and the compensating controls are the required status checks, the permanent pull request record, the secret and dependency scanning, and the release tags. This choice and its review trigger are recorded in decision D-003. It should be stated openly in the README, because honesty about limits is part of the evidence.
 
-## Evidence to keep
+## Evidence kept
 
-Store evidence in the records folder, with a date in the file name:
+The records folder holds dated screenshots, listed in its evidence index:
 
-- A screenshot of the Protect main ruleset
-- A screenshot of the blocked direct commit
-- A screenshot of the security settings page once the checks above are complete
+- A blocked direct commit to the main branch
+- Dependency graph, Dependabot alerts and Dependabot security updates switched on
+- CodeQL code scanning set up, with its first scan complete
+- Secret scanning and push protection switched on
 
-## Review
+Still to collect: a screenshot of the Protect main ruleset, and the account security page once multi-factor authentication has been confirmed.
+
+## Review schedule
 
 This baseline is reviewed every quarter and after any change to the GitHub plan or the way the team works.
