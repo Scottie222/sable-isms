@@ -1,69 +1,48 @@
-# Sable Digital Bank: ISMS Portfolio Project
+# Sable Digital Bank: ISMS portfolio project
 
-> **Disclaimer.** This repository is a demonstration project. Sable Digital Bank (Pty) Ltd is a fictional
-> organisation. All data, names, risks and metrics are invented. Nothing here describes a real company or
-> constitutes legal or compliance advice.
+> **Disclaimer.** This repository is a demonstration project. Sable Digital Bank (Pty) Ltd is a fictional organisation. All data, names, risks, figures and suppliers are invented. Nothing here describes a real company or constitutes legal or compliance advice.
 
-## Purpose
+## What this is
 
-This project shows how an Information Security Management System aligned to ISO/IEC 27001:2022 can be
-designed, run and reported on from a CISO perspective, with a South African banking context
-(POPIA, the Joint Standard on Cybersecurity and Cyber Resilience, and PCI DSS where cards are in scope).
+A worked implementation of an Information Security Management System aligned to ISO/IEC 27001:2022, built and run from the point of view of a CISO at a South African digital bank. It covers POPIA, the Joint Standard on Cybersecurity and Cyber Resilience and PCI DSS where cards are in scope.
 
-The repository itself is operated as a controlled ISMS: documents change through pull requests, approvals are
-enforced by CODEOWNERS and branch rules, releases mark approved policy sets, and risk actions and audit findings
-are tracked as Issues.
+The repository is operated as a controlled ISMS. Documents change only through pull requests, the main branch is protected, automated checks must pass before anything is merged, risk actions and audit findings are tracked as Issues, and releases mark each stage of the work.
 
 ## One-page summary
 
-Complete this section last. Suggested content:
+**Scope.** The ISMS covers the design, development, operation and support of the bank's digital banking services, including software development on GitHub, customer and transaction data, staff and suppliers, with offices in Johannesburg and remote working. Card scheme infrastructure, customers' own devices and the marketing website are out of scope, with reasons recorded.
 
-- Scope in two sentences
-- The top five risks and how they are treated
-- Three decisions you made and the trade-offs behind them
-- Current control implementation status (from the SoA check summary)
-- What you would do in the next 12 months
+**Top five risks and how they are treated.**
 
-## Repository map
-
-| Folder | Contents | ISO 27001 clause |
+| Risk | Score | Treatment |
 |---|---|---|
-| `00-executive/` | Risk appetite, strategy and roadmap, board report | 5, 6, 9.3 |
-| `01-context/` | Scope, interested parties, ISMS policy, roles | 4, 5 |
-| `02-risk/` | Methodology, asset and risk registers, treatment plan | 6.1, 8.2, 8.3 |
-| `03-soa/` | Statement of Applicability for all 93 Annex A controls | 6.1.3 |
-| `04-policies/` | Policy template and worked examples | 5.2, 7.5 |
-| `05-procedures/` | Operating procedures | 7.5, 8.1 |
-| `06-records/` | Evidence and record templates | 7.5 |
-| `07-internal-audit/` | Audit plan, checklist, report | 9.2 |
-| `08-management-review/` | Agenda and minutes | 9.3 |
-| `09-github-controls/` | GitHub organisation security baseline | Annex A 8.x |
-| `10-regulatory/` | POPIA, Joint Standard and PCI DSS mapping | 4.2, A.5.31 |
-| `11-third-party/` | Vendor tiering and due diligence | A.5.19 to A.5.22 |
-| `12-exercises/` | Tabletop exercise scenario and after-action report | A.5.24 to A.5.27 |
-| `docs/` | Decisions and trade-offs | n/a |
-| `.github/` | Workflows, scripts, issue and PR templates, CODEOWNERS | n/a |
+| R-013 Cloud administrator account taken over | 20 Critical | Phishing-resistant MFA, no standing admin rights, alerts on new locations. Due 2026-12-31 |
+| R-002 Vulnerable third-party dependency exploited | 16 High | Dependency and code scanning, patch deadlines, merge blocks for critical findings |
+| R-007 Fraudulent accounts through weak identity verification | 16 High | Second verification check, fraud monitoring, supplier performance review |
+| R-001 Developer credentials compromised | 15 High | MFA for all members, short-lived tokens, secret scanning |
+| R-004 Ransomware on core banking | 15 High | Quarterly restore tests, offline backup copy, stronger email and endpoint protection |
 
-## Getting started (first week)
+**Three decisions and their trade-offs.** The full list is in the [decisions document](docs/decisions-and-tradeoffs.md).
 
-1. Replace the placeholder handles in `.github/CODEOWNERS` with your own.
-2. Create a repository ruleset for `main` using the settings in `09-github-controls/github-baseline.md`.
-3. Enable Dependabot alerts, secret scanning with push protection, and code scanning.
-4. Complete `01-context/scope-statement.md` and `01-context/isms-policy.md`.
-5. Open one Issue per phase in the six-week plan (see `docs/six-week-plan.md`).
-6. Work on a branch, open a pull request, merge, then tag `v0.1`.
+1. A qualitative 5x5 risk method, because a young bank has no loss data. The cost is less precision.
+2. All target dates were moved to match the response times in the risk appetite statement, after a check found High risks with dates beyond 90 days.
+3. Branch protection with 0 required approvals, because a single maintainer cannot approve their own pull request. Compensating controls are the required checks, the permanent pull request record, secret and dependency scanning and release tags.
 
-## Automated checks
+**Current position.**
 
-The `ISMS checks` workflow runs on every pull request and weekly:
+| Area | Status |
+|---|---|
+| Statement of Applicability | 93 controls reviewed, 91 included, 2 excluded with reasons. None yet marked implemented |
+| Policies | 8 core policies written. 11 supporting procedures still to be written |
+| Risk | 20 assets and 13 risks, with a treatment plan, owners and dates |
+| Assurance | 1 internal audit, 1 tabletop exercise and 1 supplier assessment done |
+| Audit findings | 1 major and 4 minor nonconformities, 3 observations, 2 opportunities for improvement |
+| Platform controls | Branch protection tested, Dependabot, CodeQL, secret scanning and push protection on |
+| Approval | All documents are drafts. A management review has recorded the decision to approve them |
 
-- `check_soa.py` confirms all 93 Annex A controls are present and that exclusions and "Implemented"
-  statuses carry justification and evidence.
-- `check_review_dates.py` fails when a controlled document is past its `next_review` date.
-- Markdown lint keeps documents consistent.
+**Next 12 months.**
 
-Run locally with `python .github/scripts/check_soa.py`.
-
-## Version history
-
-See `CHANGELOG.md`.
+- Approve the policy set and tag the first approved release
+- Treat the Critical risk R-013 by the end of December
+- Raise every treatment action and audit finding as an Issue, and close them with evidence
+- Write the
