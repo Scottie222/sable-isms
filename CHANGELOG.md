@@ -1,17 +1,23 @@
 # Changelog
 
-## v0.4 (draft), 2026-12-04
+## v0.5 (draft), 2026-12-05
 
-Week 4: policies.
+Week 5: assurance.
 
-- Added the access control policy
-- Added the incident response policy
-- Added the backup and recovery policy
-- Added the logging and monitoring policy
-- Added the data protection and classification policy
-- Added the supplier security policy
-- Added the acceptable use policy
+- Completed the tabletop exercise report for a leaked GitHub token, with seven findings and follow-up actions
+- Added a worked supplier assessment for a fictional Tier 1 cloud hosting provider
+- Completed the internal audit plan with a programme for the next year
+- Added the first internal audit report, IA-2026-01, with 1 major nonconformity, 4 minor nonconformities, 3 observations and 2 opportunities for improvement
+
+## v0.4 (draft), 2026-12-05
+
+Week 4: policies and GitHub controls.
+
+- Added the access control, incident response, backup and recovery, logging and monitoring, data protection and classification, supplier security and acceptable use policies
 - Allowed continuous numbering of policy statements in the Markdown check, so statements can be quoted by number
+- Switched on Dependency graph, Dependabot alerts, Dependabot security updates, malware alerts, CodeQL scanning, secret scanning and push protection
+- Added screenshots of the security settings and the branch protection test, with an evidence index in the records folder
+- Updated the GitHub baseline with the real status and evidence of each control
 
 ## v0.3 (draft), 2026-12-04
 
