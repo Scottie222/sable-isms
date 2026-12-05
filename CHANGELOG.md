@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4 (draft), 2026-12-04
+
+Week 4: policies.
+
+- Added the access control policy
+- Added the incident response policy
+- Added the backup and recovery policy
+- Added the logging and monitoring policy
+- Added the data protection and classification policy
+- Added the supplier security policy
+- Added the acceptable use policy
+- Allowed continuous numbering of policy statements in the Markdown check, so statements can be quoted by number
+
 ## v0.3 (draft), 2026-12-04
 
 Week 3: controls and GitHub protection.
