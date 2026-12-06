@@ -1,10 +1,10 @@
 ---
 title: Data protection and classification policy
 version: 0.1
-status: Draft
+status: Approved
 owner: Data Protection Officer
-approved_by:
-approval_date:
+approved_by: Chief Executive Officer (fictional)
+approval_date: 2026-12-05
 next_review: 2027-12-01
 classification: Public (demonstration only)
 ---

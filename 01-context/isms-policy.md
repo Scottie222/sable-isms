@@ -1,10 +1,10 @@
 ---
 title: Information security policy
 version: 0.1
-status: Draft
+status: Approved
 owner: CISO
-approved_by:
-approval_date:
+approved_by: Chief Executive Officer (fictional)
+approval_date: 2026-12-05
 next_review: 2027-12-01
 classification: Public (demonstration only)
 ---
@@ -66,4 +66,4 @@ This policy is published to all staff and made available to relevant third parti
 
 ## Approval
 
-Approval by the board and CEO is pending. Once approved, the approver and date are recorded at the top of this document and a tagged release is created.
+Approved by the Chief Executive Officer (fictional) on 2026-12-05, following the management review held that day. Ratification by the Board is requested in the quarterly board report. The approver and date are recorded at the top of this document.

@@ -1,10 +1,10 @@
 ---
 title: ISMS roles and responsibilities
 version: 0.2
-status: Draft
+status: Approved
 owner: CISO
-approved_by:
-approval_date:
+approved_by: Chief Executive Officer (fictional)
+approval_date: 2026-12-05
 next_review: 2027-12-01
 classification: Public (demonstration only)
 ---
