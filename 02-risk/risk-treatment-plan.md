@@ -62,4 +62,26 @@ The acceptances were recorded on 2026-12-06 in a simulated review. The people na
 | R-013 | Head of Technology | 2026-12-06 | 8 | Medium | Head of Technology, as head of department | Conditional on the 2026-12-31 actions |
 | R-002 | Head of Engineering | 2026-12-06 | 8 | Medium | Head of Engineering, as head of department | Conditional on completion |
 | R-007 | Head of Operations | 2026-12-06 | 9 | Medium | Head of Operations, as head of department | Conditional on completion |
-| R-001 | Head of Engineering |
+| R-001 | Head of Engineering | 2026-12-06 | 8 | Medium | Head of Engineering, as head of department | Conditional on completion |
+| R-004 | Head of Technology | 2026-12-06 | 8 | Medium | Head of Technology, as head of department | Conditional on completion |
+| R-005 | IT Manager | 2026-12-06 | 8 | Medium | Head of Technology, as the department head of the IT Manager | Conditional on completion |
+| R-010 | Head of Engineering | 2026-12-06 | 8 | Medium | Head of Engineering, as head of department | Conditional on completion |
+| R-006 | Head of Technology | 2026-12-06 | 6 | Medium | Head of Technology, as head of department | Conditional on completion |
+| R-008 | Head of Technology | 2026-12-06 | 6 | Medium | Head of Technology, as head of department | Conditional on completion |
+| R-003 | Data Protection Officer | 2026-12-06 | 5 | Medium | CEO, as the Data Protection Officer has no department head | Conditional on completion |
+| R-011 | Data Protection Officer | 2026-12-06 | 4 | Low | Data Protection Officer, as risk owner | Conditional on completion |
+| R-009 | IT Manager | 2026-12-06 | 4 | Low | IT Manager, as risk owner | Conditional on completion |
+| R-012 | Head of Engineering | 2026-12-06 | 6 | Medium | Head of Engineering, as head of department | Accepted. Review by 2027-06-30 |
+
+The Critical risk R-013 is also covered by management review decision D-03, taken by the CEO, and by the decision requested from the Board in the quarterly board report.
+
+## Monitoring
+
+The CISO reviews progress each month and reports overdue actions to the executive. Overdue High or Critical actions need a written exception. The full register is reviewed every quarter, and each owner's acceptance is confirmed again when the action is closed and the residual score is checked.
+
+## Change history
+
+| Version | Change |
+|---|---|
+| 0.1 | First version |
+| 0.2 | Added the Issue links, the interim exposure rule and the record of acceptance by the risk owners. Closes audit finding N-04 |
