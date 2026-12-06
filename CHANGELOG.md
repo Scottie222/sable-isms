@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0 (approved), 2026-12-05
+
+First approved release of the ISMS for Sable Digital Bank (fictional).
+
+- Recorded the approval of the policy set by the Chief Executive Officer on 2026-12-05, following the management review held that day. Ratification by the Board is requested in the quarterly board report
+- Approved 14 documents: the scope statement, interested parties register, information security policy, roles and responsibilities, risk appetite statement, risk methodology and the eight core policies
+- Closed internal audit finding N-01 (policies not approved) and finding N-02 (roles not defined)
+- Added the missing roles to the roles and responsibilities document, which is now version 0.2, with reporting lines and a change history
+- Remaining audit findings N-03, N-04 and N-05 are still open, with their due dates in the audit report
+
 ## v0.6 (draft), 2026-12-05
 
 Week 6: governance and presentation.
