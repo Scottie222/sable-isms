@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1, 2026-12-07
+
+Finishing stage: closing internal audit findings.
+
+- Raised 20 GitHub Issues for the treatment actions of all 13 risks and the seven findings of the tabletop exercise, and linked them in the risk register. Closed audit finding N-03 with a recorded verification
+- Updated the risk treatment plan to version 0.2 with the Issue link for each action and the record of acceptance by each risk owner. Closed audit finding N-04 with a recorded verification
+- Added three supporting procedures in draft: access review, change management and vulnerability management
+- Added the procedure index, with a dated plan for the other eight procedures, which keeps audit finding N-05 open until all 11 exist and are approved
+- Rebuilt the Statement of Applicability workbook so that references to existing policies and procedures no longer carry the word planned. Eight procedures keep it until they are written
+
 ## v1.0 (approved), 2026-12-05
 
 First approved release of the ISMS for Sable Digital Bank (fictional).
@@ -8,7 +18,7 @@ First approved release of the ISMS for Sable Digital Bank (fictional).
 - Approved 14 documents: the scope statement, interested parties register, information security policy, roles and responsibilities, risk appetite statement, risk methodology and the eight core policies
 - Closed internal audit finding N-01 (policies not approved) and finding N-02 (roles not defined)
 - Added the missing roles to the roles and responsibilities document, which is now version 0.2, with reporting lines and a change history
-- Remaining audit findings N-03, N-04 and N-05 are still open, with their due dates in the audit report
+- Remaining audit findings N-03, N-04 and N-05 were still open at this release, with their due dates in the audit report
 
 ## v0.6 (draft), 2026-12-05
 
